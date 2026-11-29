@@ -102,11 +102,17 @@ function cms_shell(string $active, callable $body): void
 {
     $admin = current_admin();
     render_head(['title' => 'Studio CMS', 'description' => 'SUR Productions content studio.', 'path' => '/cms/admin', 'cms' => true]);
+    $unread = unread_enquiry_count();
     echo '<div class="cms-shell"><aside class="cms-side"><a class="cms-brand" href="/">SUR<span>Productions</span></a><nav aria-label="CMS">';
     foreach (['overview' => ['/cms/admin', 'Overview'], 'events' => ['/cms/admin/events', 'Events'], 'enquiries' => ['/cms/admin/enquiries', 'Enquiries'], 'settings' => ['/cms/admin/settings', 'Settings']] as $key => [$href, $label]) {
-        echo '<a class="' . ($active === $key ? 'is-active' : '') . '" href="' . $href . '">' . $label . '</a>';
+        $badge = $key === 'enquiries' && $unread > 0 ? '<span class="cms-nav-count">' . $unread . '</span>' : '';
+        echo '<a class="' . ($active === $key ? 'is-active' : '') . '" href="' . $href . '">' . $label . $badge . '</a>';
     }
     echo '</nav><div class="cms-side-foot"><p>' . e($admin['email'] ?? '') . '</p><a href="/cms/admin/logout">Log out</a></div></aside><div class="cms-main"><div class="cms-main-inner">';
+    if ($unread > 0 && $active !== 'enquiries') {
+        $word = $unread === 1 ? 'enquiry' : 'enquiries';
+        echo '<a class="cms-alert" href="/cms/admin/enquiries"><strong>' . $unread . ' new ' . $word . '</strong><span>Open Enquiries to read ' . ($unread === 1 ? 'it' : 'them') . '.</span></a>';
+    }
     $body();
     echo '</div></div></div><script src="/assets/js/cms.js"></script></body></html>';
 }
@@ -572,6 +578,18 @@ function cms_render_editor(array $event, string $error, bool $savedNote, ?string
     echo '</div></form>';
 }
 
+function unread_enquiry_count(): int
+{
+    $data = read_json(ROOT . '/data/enquiries.json', ['enquiries' => []]);
+    $count = 0;
+    foreach ($data['enquiries'] ?? [] as $item) {
+        if (($item['read'] ?? true) === false) {
+            $count++;
+        }
+    }
+    return $count;
+}
+
 function cms_enquiries(): void
 {
     $file = ROOT . '/data/enquiries.json';
@@ -584,15 +602,37 @@ function cms_enquiries(): void
         }
         redirect('/cms/admin/enquiries');
     }
+    $fresh = [];
+    $data['enquiries'] = array_values($data['enquiries'] ?? []);
+    foreach ($data['enquiries'] as &$item) {
+        if (($item['read'] ?? true) === false) {
+            $fresh[(string) ($item['id'] ?? '')] = true;
+            $item['read'] = true;
+        }
+    }
+    unset($item);
+    if ($fresh) {
+        write_json($file, $data);
+    }
     $items = $data['enquiries'] ?? [];
-    cms_shell('enquiries', static function () use ($items): void {
+    cms_shell('enquiries', static function () use ($items, $fresh): void {
+        $count = count($fresh);
         echo '<header class="cms-page-head"><div><p class="kicker">Enquiries</p><h1>Contact form</h1><p>Messages sent from the website are stored here.</p></div></header>';
+        if ($count > 0) {
+            $word = $count === 1 ? 'enquiry is' : 'enquiries are';
+            echo '<p class="cms-ok">' . $count . ' new ' . $word . ' marked below.</p>';
+        }
         if (!$items) {
             echo '<div class="cms-panel"><p>No enquiries yet.</p></div>';
             return;
         }
         foreach ($items as $item) {
-            echo '<article class="cms-panel"><h2>' . e($item['name'] ?? 'Enquiry') . '</h2>';
+            $isNew = isset($fresh[(string) ($item['id'] ?? '')]);
+            echo '<article class="cms-panel' . ($isNew ? ' is-new' : '') . '"><h2>' . e($item['name'] ?? 'Enquiry');
+            if ($isNew) {
+                echo ' <span class="cms-new">New</span>';
+            }
+            echo '</h2>';
             echo '<p>' . e($item['email'] ?? '') . ($item['phone'] ?? '' ? ' · ' . e($item['phone']) : '') . '</p>';
             echo '<p>' . e($item['organisation'] ?? '') . ($item['service'] ?? '' ? ' · ' . e($item['service']) : '') . '</p>';
             echo '<p>' . nl2br(e($item['message'] ?? '')) . '</p><p class="cms-note">' . e($item['at'] ?? '') . '</p>';

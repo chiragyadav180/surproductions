@@ -300,6 +300,7 @@ function save_enquiry(array $values): void
         'service' => trim($values['service']),
         'message' => trim($values['message']),
         'at' => gmdate('c'),
+        'read' => false,
     ]);
     $data['enquiries'] = array_slice($data['enquiries'], 0, 200);
     write_json($file, $data);
@@ -351,6 +352,9 @@ function render_contact_form(?array $state = null): void
     }
     echo '</div></div><div class="hp" aria-hidden="true"><label for="field-website">Company website</label><input id="field-website" name="website" tabindex="-1" autocomplete="off" value="' . e($values['website']) . '"></div>';
     echo '<div class="form-actions"><button class="btn btn-gold" type="submit">Submit enquiry</button></div>';
+    if ($state['status'] === 'success') {
+        echo '<div class="toast" data-toast role="status"><p>Your enquiry has been sent.</p><button type="button" data-toast-close aria-label="Dismiss">Close</button></div>';
+    }
     if ($state['note'] !== '') {
         $class = in_array($state['status'], ['error', 'invalid'], true) ? ' is-error' : '';
         echo '<p class="form-status' . $class . '" role="status">' . e($state['note']) . '</p>';

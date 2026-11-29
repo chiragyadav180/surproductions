@@ -81,6 +81,14 @@
     });
   });
 
+  const toast = document.querySelector("[data-toast]");
+  if (toast) {
+    const hide = () => toast.classList.remove("is-visible");
+    requestAnimationFrame(() => toast.classList.add("is-visible"));
+    toast.querySelector("[data-toast-close]")?.addEventListener("click", hide);
+    window.setTimeout(hide, 6500);
+  }
+
   document.querySelectorAll("[data-event-filter]").forEach((bar) => {
     const buttons = bar.querySelectorAll("[data-status]");
     const root = bar.closest("[data-event-index]");

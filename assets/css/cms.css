@@ -64,6 +64,59 @@
   color: var(--gold-light);
 }
 
+.cms-nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin-left: 0.4rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: #d6a044;
+  color: #1a1206;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.cms-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(214, 160, 68, 0.5);
+  border-radius: 12px;
+  background: rgba(214, 160, 68, 0.12);
+  color: #f3e7cf;
+  text-decoration: none;
+}
+
+.cms-alert strong {
+  color: #f3d7a1;
+}
+
+.cms-panel.is-new {
+  border-color: rgba(214, 160, 68, 0.55);
+}
+
+.cms-new {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #d6a044;
+  color: #1a1206;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 .cms-side-foot {
   display: flex;
   align-items: center;
