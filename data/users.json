@@ -1,0 +1,9 @@
+{
+  "users": [
+    {
+      "id": "admin-sur-studio",
+      "email": "studio@surproductions.com",
+      "passwordHash": "$2y$12$URI7zs6ppo1zqTrNfo6X0uCihTJ9VBS3LlSKFJZyExE7CmkKB399."
+    }
+  ]
+}

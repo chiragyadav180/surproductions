@@ -1,25 +1,11 @@
-# Logs
 logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
 .env
 .env.*
-!.env.example
-cms/server/data/store.json
-cms/server/data/*.tmp
-public/uploads/*
-!public/uploads/.gitkeep
-dist-ssr
 *.local
+data/*.tmp
+data/enquiries.json
 
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea

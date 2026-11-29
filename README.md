@@ -1,16 +1,20 @@
-# React + Vite
+# SUR Productions
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+PHP and HTML website for Hostinger shared hosting. The public pages, studio CMS, and SEO files (sitemap, robots.txt, llms.txt) run without Node or React.
 
-Currently, two official plugins are available:
+## Go live
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Upload this folder’s contents into Hostinger `public_html`.
+2. In hPanel, turn on Force HTTPS for surproductions.com.
+3. Open `https://surproductions.com`.
 
-## React Compiler
+## Studio CMS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Sign in at `/cms/admin`.
 
-## Expanding the Oxlint configuration
+- Email: `studio@surproductions.com`
+- Password: `SurAdmin2026!`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Change the password under Settings after the first sign-in. Published events appear on the site immediately. The sitemap, robots.txt, and llms.txt are generated from the published events.
+
+Set an enquiry email in Settings if contact-form messages should also be sent by email. Messages are always stored under Enquiries.

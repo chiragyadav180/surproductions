@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /cms/
-Disallow: /api/
-Disallow: /events/preview/
-
-# Site guide for answer engines: https://surproductions.com/llms.txt
-Sitemap: https://surproductions.com/sitemap.xml
