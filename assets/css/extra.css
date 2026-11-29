@@ -1,3 +1,78 @@
+.mail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: min(100%, 28rem);
+  margin-top: 1.25rem;
+  padding: 0.45rem 1rem 0.45rem 0.45rem;
+  border: 1px solid rgba(214, 160, 68, 0.45);
+  background: rgba(214, 160, 68, 0.08);
+  border-radius: 999px;
+  color: #f4f4f2;
+  text-decoration: none;
+}
+
+.mail-chip-mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #d6a044;
+  border: 1px solid rgba(214, 160, 68, 0.55);
+  background: #080808;
+}
+
+.mail-chip-mark svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.mail-chip-copy {
+  min-width: 0;
+  display: grid;
+  gap: 0.08rem;
+}
+
+.mail-chip-copy small {
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d6a044;
+  font-weight: 600;
+}
+
+.mail-chip-copy strong {
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mail-chip:hover {
+  border-color: #d6a044;
+  background: rgba(214, 160, 68, 0.16);
+  color: #fff;
+}
+
+.footer-grid .mail-chip {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 0.95rem;
+  border-radius: 1.1rem;
+  padding-right: 0.75rem;
+}
+
+.footer-grid .mail-chip-copy strong {
+  font-size: 0.82rem;
+}
+
+.contact-page > .section {
+  padding-top: clamp(1.25rem, 3vw, 2.4rem);
+}
+
 .event-hero-actions {
   margin-top: 1.1rem;
 }

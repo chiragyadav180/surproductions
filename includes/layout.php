@@ -24,6 +24,16 @@ function social_icon(string $name): string
     };
 }
 
+function mail_chip(): string
+{
+    $email = trim((string) (site_config()['contact_email'] ?? ''));
+    if ($email === '') {
+        return '';
+    }
+    $icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.2 7.2 12 12.4l7.8-5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    return '<a class="mail-chip" href="mailto:' . e($email) . '"><span class="mail-chip-mark">' . $icon . '</span><span class="mail-chip-copy"><small>Email</small><strong>' . e($email) . '</strong></span></a>';
+}
+
 function filter_icon(string $name): string
 {
     return match ($name) {
@@ -125,7 +135,7 @@ function render_footer(): void
     foreach (services() as $service) {
         echo '<li><a href="/services/' . e($service['slug']) . '">' . e($service['title']) . '</a></li>';
     }
-    echo '</ul></div><div><h2>Enquiry</h2><p>Email, phone and studio location will be published here when they are supplied.</p><a class="text-link" href="/contact">Start an enquiry</a></div></div>';
+    echo '</ul></div><div><h2>Enquiry</h2>' . mail_chip() . '<a class="text-link" href="/contact">Start an enquiry</a></div></div>';
     echo '<div class="footer-base"><p>© ' . date('Y') . ' SUR Productions. All rights reserved.</p><nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms and Conditions</a></nav></div></div></footer>';
 }
 
@@ -142,7 +152,7 @@ function render_public(array $seo, callable $body): void
     echo '</div><script src="/assets/js/site.js"></script></body></html>';
 }
 
-function page_hero(string $kicker, string $title, string $lede = '', string $image = '', string $className = ''): void
+function page_hero(string $kicker, string $title, string $lede = '', string $image = '', string $className = '', string $after = ''): void
 {
     $classes = trim('page-hero' . ($image !== '' ? ' has-image' : '') . ($className !== '' ? ' ' . $className : ''));
     echo '<header class="' . e($classes) . '">';
@@ -157,6 +167,9 @@ function page_hero(string $kicker, string $title, string $lede = '', string $ima
     echo '<h1>' . e($title) . '</h1>';
     if ($lede !== '') {
         echo '<p class="lede">' . e($lede) . '</p>';
+    }
+    if ($after !== '') {
+        echo $after;
     }
     echo '</div></header>';
 }

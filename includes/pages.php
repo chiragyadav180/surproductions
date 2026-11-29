@@ -48,7 +48,7 @@ function show_home(): void
         }
         echo '</div></section>';
         render_work_showcase('section', true);
-        echo '<section class="section section-contact" id="enquire"><div class="container contact-layout"><div><p class="kicker">Contact</p><h2>Let\'s create something extraordinary.</h2><p class="lede">Have a story to tell or a project to bring to life? Let\'s talk.</p></div>';
+        echo '<section class="section section-contact" id="enquire"><div class="container contact-layout"><div><p class="kicker">Contact</p><h2>Let\'s create something extraordinary.</h2><p class="lede">Have a story to tell or a project to bring to life? Let\'s talk.</p>' . mail_chip() . '</div>';
         render_contact_form();
         echo '</div></section></article>';
     });
@@ -350,9 +350,7 @@ function render_contact_form(?array $state = null): void
         echo '<p id="err-message" class="field-error" role="alert">' . e($errors['message']) . '</p>';
     }
     echo '</div></div><div class="hp" aria-hidden="true"><label for="field-website">Company website</label><input id="field-website" name="website" tabindex="-1" autocomplete="off" value="' . e($values['website']) . '"></div>';
-    echo '<div class="form-actions"><button class="btn btn-gold" type="submit">Submit enquiry</button><p class="form-help">Enquiries are saved for the studio';
-    echo trim((string) (site_config()['contact_email'] ?? '')) !== '' ? ' and sent by email.' : '. Add a contact email in the studio settings to also send them by email.';
-    echo '</p></div>';
+    echo '<div class="form-actions"><button class="btn btn-gold" type="submit">Submit enquiry</button></div>';
     if ($state['note'] !== '') {
         $class = in_array($state['status'], ['error', 'invalid'], true) ? ' is-error' : '';
         echo '<p class="form-status' . $class . '" role="status">' . e($state['note']) . '</p>';
@@ -408,11 +406,9 @@ function show_contact(): void
         'description' => 'Start a project with SUR Productions. Share your name, email and the story you want to produce.',
         'path' => '/contact',
     ], static function () use ($state): void {
-        echo '<article>';
-        page_hero('Contact', 'Let\'s create something extraordinary.', 'Have a story to tell or a project to bring to life? Let\'s talk.');
-        echo '<section class="section"><div class="container contact-layout"><div class="contact-aside"><h2>Business details</h2><p>Email, phone, WhatsApp and studio location will be added here when they are provided. They are left blank so this page never shows a guessed address or number.</p><h2>What happens next</h2><p>Use the form to send an enquiry. It is saved in the studio CMS';
-        echo trim((string) (site_config()['contact_email'] ?? '')) !== '' ? ' and emailed to the studio.' : '. Set a contact email in data/config.php when you also want a copy by email.';
-        echo '</p></div>';
+        echo '<article class="contact-page">';
+        page_hero('Contact', 'Let\'s create something extraordinary.', 'Have a story to tell or a project to bring to life? Let\'s talk.', '', '', mail_chip());
+        echo '<section class="section"><div class="container">';
         render_contact_form($state);
         echo '</div></section></article>';
     });
